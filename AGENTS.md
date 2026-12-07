@@ -1,12 +1,14 @@
 # Project instructions
 
 <!-- DOCO:START -->
-<!-- doco:entry template=v2 -->
+<!-- doco:entry template=v3 -->
 ## Doco
 
 For current project documentation and explicitly tracked changes, use the
 `doco` skill. Read `.agents/skills/doco/SKILL.md` before creating, executing, completing,
-or archiving a change. Perform only the requested phase.
+or archiving a change. Perform only the requested phase. Executing a selected
+active change includes completing it after acceptance is verified, unless the
+user asks to keep it active.
 A doco change package is optional for implementation and is not an
 implementation-history mechanism: archiving retains only proposal.md. Routine
 behavior fixes and implementation-detail changes may proceed without creating

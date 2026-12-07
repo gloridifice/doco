@@ -4,7 +4,7 @@ use std::ops::Range;
 
 const START: &str = "<!-- DOCO:START -->";
 const END: &str = "<!-- DOCO:END -->";
-const ENTRY_VERSION: u64 = 2;
+const ENTRY_VERSION: u64 = 3;
 
 pub fn block_range(text: &str) -> Result<Option<Range<usize>>> {
     let lines = markdown::body_lines(text);
@@ -154,13 +154,11 @@ mod tests {
     fn missing_invalid_and_duplicate_entry_versions_upgrade_from_v0() {
         let skill = ".agents/skills/doco";
         let generated = generated_block(skill);
+        let marker = format!("<!-- doco:entry template=v{ENTRY_VERSION} -->");
         for old in [
-            generated.replace("<!-- doco:entry template=v2 -->\n", ""),
-            generated.replace("template=v2", "template=invalid"),
-            generated.replace(
-                "<!-- doco:entry template=v2 -->",
-                "<!-- doco:entry template=v2 -->\n<!-- doco:entry template=v2 -->",
-            ),
+            generated.replace(&format!("{marker}\n"), ""),
+            generated.replace(&marker, "<!-- doco:entry template=invalid -->"),
+            generated.replace(&marker, &format!("{marker}\n{marker}")),
         ] {
             assert_eq!(
                 update(Some(&old), "Project instructions", skill, false).unwrap(),

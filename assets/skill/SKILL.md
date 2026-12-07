@@ -3,7 +3,7 @@ name: doco
 description: Manage project documentation and doco changes. Use when migrating existing project documentation into doco; creating, executing, reviewing, completing, or archiving a doco change; or maintaining the project's current technical documents.
 ---
 <!-- doco:managed template=v1 -->
-<!-- doco:skill version=v5 -->
+<!-- doco:skill version=v6 -->
 
 # Doco
 
@@ -38,7 +38,9 @@ Read the reference for the requested action:
 - Review or complete: `references/complete.md`
 - Archive: `references/archive.md`
 
-Do only the requested phase. Do not create a change for discussion alone.
+Do only the requested phase. Executing a selected active change includes
+completing it after acceptance is verified, unless the user asks to keep it active.
+Do not create a change for discussion alone.
 Resolve relative reference paths from this skill directory.
 
 Current architecture describes implemented boundaries, not future plans.
