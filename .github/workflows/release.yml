@@ -66,6 +66,12 @@ jobs:
           targets: ${{ matrix.target }}
       - run: cargo fmt --all --check
       - run: cargo clippy --locked --all-targets --target "$TARGET" -- -D warnings
+      - name: Use a physical temp directory on macOS
+        if: runner.os == 'macOS'
+        run: |
+          # Doco rejects project paths with symlink ancestors; macOS TMPDIR can start with /var.
+          temp_dir="$(cd -- "$RUNNER_TEMP" && pwd -P)"
+          printf 'TMPDIR=%s\n' "$temp_dir" >> "$GITHUB_ENV"
       - run: cargo test --locked --all-targets --target "$TARGET"
       - run: cargo build --locked --release --bin doco --target "$TARGET"
       - name: Check binary version

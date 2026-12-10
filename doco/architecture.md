@@ -73,4 +73,4 @@ Agent 执行已选 active 变更时，默认在验收通过后对同一变更运
 
 `.github/workflows/ci.yml` 在 push 和 pull request 上执行常规 Rust 检查。`.github/workflows/release.yml` 独立处理稳定版本 `vX.Y.Z` 标签推送，先验证标签与 `Cargo.toml` 的包版本一致，再用 stable 工具链分别执行格式、Clippy、测试、release 构建和二进制版本检查；Cargo 检查、测试和构建均使用 `--locked`，锁文件不一致时拒绝发布。
 
-发布目标为 Linux x64 GNU（Ubuntu 22.04 构建）、Windows x64 MSVC、macOS Intel 和 Apple Silicon。每个平台将可执行文件与 README 打包为 `doco-<tag>-<target>` 压缩包，Windows 使用 zip，其他平台使用 tar.gz。所有目标成功后，独立发布 job 才获得 `contents: write` 权限，生成统一 `SHA256SUMS` 并创建附带自动发布说明和全部产物的 GitHub Release；不发布到 crates.io，不自动修改包版本、创建标签或提交代码。
+发布目标为 Linux x64 GNU（Ubuntu 22.04 构建）、Windows x64 MSVC、macOS Intel 和 Apple Silicon。macOS 发布任务在测试前将 `TMPDIR` 指向 runner 临时目录的物理路径，避免系统的 `/var` 符号链接触发项目路径检查。每个平台将可执行文件与 README 打包为 `doco-<tag>-<target>` 压缩包，Windows 使用 zip，其他平台使用 tar.gz。所有目标成功后，独立发布 job 才获得 `contents: write` 权限，生成统一 `SHA256SUMS` 并创建附带自动发布说明和全部产物的 GitHub Release；不发布到 crates.io，不自动修改包版本、创建标签或提交代码。
